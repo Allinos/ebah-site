@@ -31,6 +31,7 @@
     <% } %>
   </div>
   <aside class="svc-detail__aside">
+    <% if (locals.showArt && s.image) { %><figure class="svc-detail__art"><img src="<%= thumb(s.image) %>" alt="<%= s.title %> illustration" loading="lazy" width="640" height="400"></figure><% } %>
     <dl class="svc-facts">
       <% if (s.timeline) { %><div><dt><svg class="icon"><use href="#i-clock"/></svg><%= t('services.timeline') %></dt><dd><%= s.timeline %></dd></div><% } %>
       <% if (s.startingFrom) { %><div><dt><svg class="icon"><use href="#i-calculator"/></svg><%= t('services.startingFrom') %></dt><dd><%= s.startingFrom %></dd></div><% } %>

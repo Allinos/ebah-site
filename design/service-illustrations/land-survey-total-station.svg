@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#111111" stroke-opacity=".055" stroke-width="2"/></pattern>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F5B800" stop-opacity=".34"/><stop offset="1" stop-color="#F5B800" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#111111" fill-opacity=".18"/></pattern>
+</defs>
+<rect width="1280" height="800" fill="#FFFBEF"/>
+<rect width="1280" height="800" fill="url(#grid)"/>
+<circle cx="640" cy="420" r="412.5" fill="url(#glow)"/>
+<circle cx="640" cy="420" r="330" fill="#F5B800" fill-opacity=".16"/>
+<rect x="70" y="80" width="120" height="120" fill="url(#dots)"/>
+<rect x="1090" y="600" width="120" height="120" fill="url(#dots)"/>
+<path d="M1110 110h70M1145 75v70" stroke="#F5B800" stroke-width="10" stroke-linecap="round"/>
+<circle cx="150" cy="660" r="22" fill="none" stroke="#F5B800" stroke-width="9"/>
+
+<path d="M160 560c120-40 260-30 380 10M140 620c160-50 320-40 470 10M200 500c90-30 190-20 280 10" fill="none" stroke="#111111" stroke-opacity=".22" stroke-width="4" stroke-dasharray="12 10"/>
+<path d="M300 700L520 590L1080 620L960 735Z" fill="#FFF1BF" stroke="#111111" stroke-width="4" stroke-dasharray="14 10"/>
+<circle cx="300" cy="700" r="13" fill="#F5B800" stroke="#111111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="520" cy="590" r="13" fill="#F5B800" stroke="#111111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1080" cy="620" r="13" fill="#F5B800" stroke="#111111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="960" cy="735" r="13" fill="#F5B800" stroke="#111111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M520 420L420 700M520 420L540 720M520 420L640 690" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M455 600h130" stroke="#111111" stroke-width="4"/>
+<rect x="470" y="400" width="100" height="26" rx="6" fill="#111111"/>
+<rect x="455" y="260" width="130" height="140" rx="18" fill="#F5B800" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="480" y="230" width="80" height="34" rx="10" fill="#2B2B2B" stroke="#111111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="560" cy="320" r="30" fill="#111111"/><circle cx="560" cy="320" r="13" fill="#FFFFFF"/><circle cx="566" cy="314" r="5" fill="#F5B800"/>
+<rect x="475" y="300" width="40" height="60" rx="6" fill="#FFF1BF" stroke="#111111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M590 320L980 262" stroke="#F5B800" stroke-width="5" stroke-dasharray="16 10"/>
+<path d="M1000 260V720" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1000 300V720" stroke="#F5B800" stroke-width="6" stroke-dasharray="40 40"/>
+<circle cx="1000" cy="262" r="34" fill="#FFFFFF" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1000" cy="262" r="16" fill="#F5B800" stroke="#111111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M985 720h30" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+
+</svg>

@@ -10,7 +10,8 @@
     "seed": "node scripts/seed.js",
     "seed:force": "node scripts/seed.js --force",
     "reset-admin": "node scripts/reset-admin.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "migrate:service-images": "node scripts/update-service-images.js"
   },
   "engines": {
     "node": ">=18"

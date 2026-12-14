@@ -84,7 +84,7 @@ function locals(req, res, next) {
     year: new Date().getFullYear(),
     assetVersion: ASSET_VERSION,
     // Built-in pictures have a small "-sm" version for cards; uploaded pictures use the original.
-    thumb: (src) => (/^\/images\/(projects|art)\/[^/]+\.webp$/.test(src || '') ? src.replace(/\.webp$/, '-sm.webp') : src),
+    thumb: (src) => (/^\/images\/(projects|art|services)\/[^/]+\.webp$/.test(src || '') ? src.replace(/\.webp$/, '-sm.webp') : src),
     waLink: (msg) => text.waLink(settings.whatsapp, msg || settings.whatsappMessage),
     telLink: (p) => `tel:+${text.waNumber(p || settings.phone)}`,
     langUrl: (code) => {

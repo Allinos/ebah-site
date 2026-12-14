@@ -1,11 +1,16 @@
-<section class="page-hero page-hero--image" style="--bg: url('<%= service.image %>')">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="/"><%= t('nav.home') %></a><span>/</span><a href="/services"><%= t('nav.services') %></a><span>/</span><span aria-current="page"><%= L(service, 'title') %></span>
-    </nav>
-    <span class="svc-icon svc-icon--lg"><svg class="icon"><use href="#i-<%= service.icon || 'hard-hat' %>"/></svg></span>
-    <h1><%= L(service, 'title') %></h1>
-    <p class="page-hero__lead"><%= L(service, 'short') %></p>
+<section class="page-hero page-hero--service">
+  <div class="container page-hero__split">
+    <div>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/"><%= t('nav.home') %></a><span>/</span><a href="/services"><%= t('nav.services') %></a><span>/</span><span aria-current="page"><%= L(service, 'title') %></span>
+      </nav>
+      <span class="svc-icon svc-icon--lg"><svg class="icon"><use href="#i-<%= service.icon || 'hard-hat' %>"/></svg></span>
+      <h1><%= L(service, 'title') %></h1>
+      <p class="page-hero__lead"><%= L(service, 'short') %></p>
+    </div>
+    <% if (service.image) { %>
+    <figure class="page-hero__art"><img src="<%= service.image %>" alt="<%= service.title %> illustration" width="1280" height="800" fetchpriority="high"></figure>
+    <% } %>
   </div>
 </section>
 <section class="section">

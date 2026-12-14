@@ -4,7 +4,7 @@ module.exports = [
     title: 'Architectural Design & Planning',
     title_as: 'Architectural Design আৰু Planning',
     icon: 'drafting-compass',
-    image: '/images/projects/residence-puranigudam-contemporary.webp',
+    image: '/images/services/architectural-design-and-planning.webp',
     short: '2D floor plans, furniture layouts, elevations and 3D plans for homes and buildings — designed around your plot, family and budget.',
     short_as: 'আপোনাৰ মাটি, পৰিয়াল আৰু বাজেট অনুসৰি 2D Floor Plan, Furniture Layout, Elevation আৰু 3D Plan।',
     description:
@@ -28,7 +28,7 @@ module.exports = [
     title: 'Structural Design & Analysis',
     title_as: 'Structural Design আৰু Analysis',
     icon: 'building-2',
-    image: '/images/projects/apartment-amoni-nagaon.webp',
+    image: '/images/services/structural-design-and-analysis.webp',
     short: 'Earthquake-resistant structural design for homes and buildings: foundations, columns, beams, slabs and reinforcement details.',
     short_as: 'ঘৰ আৰু Building ৰ বাবে ভূমিকম্প-প্ৰতিৰোধী Structural Design: Foundation, Column, Beam, Slab আৰু Reinforcement Detail।',
     description:
@@ -51,7 +51,7 @@ module.exports = [
     title: '3D Exterior Elevation',
     title_as: '3D Exterior Elevation',
     icon: 'building',
-    image: '/images/projects/residence-bokolia-karbi-anglong.webp',
+    image: '/images/services/3d-exterior-elevation.webp',
     short: 'Photo-realistic 3D views of your building’s front, so you can see exactly how your home will look before construction starts.',
     short_as: 'নিৰ্মাণৰ আগতেই আপোনাৰ ঘৰ কেনেকুৱা দেখা যাব তাক Photo-realistic 3D ত চাওক।',
     description:
@@ -70,7 +70,7 @@ module.exports = [
     title: 'Interior Design',
     title_as: 'Interior Design',
     icon: 'sofa',
-    image: '/images/projects/interior-living-room.webp',
+    image: '/images/services/interior-design.webp',
     short: 'Space planning, 3D interior renders, false ceilings, modular kitchens and wardrobes for homes, offices, showrooms and restaurants.',
     short_as: 'ঘৰ, Office, Showroom আৰু Restaurant ৰ বাবে Space Planning, 3D Interior, False Ceiling, Modular Kitchen আৰু Wardrobe।',
     description:
@@ -89,7 +89,7 @@ module.exports = [
     title: 'Construction & Site Supervision',
     title_as: 'নিৰ্মাণ আৰু Site Supervision',
     icon: 'hard-hat',
-    image: '/images/projects/residence-nagaon-modern.webp',
+    image: '/images/services/construction-and-site-supervision.webp',
     short: 'Regular site visits and quality inspection by qualified engineers, so your building is built exactly as designed.',
     short_as: 'Qualified Engineer ৰ নিয়মীয়া Site Visit আৰু Quality Inspection — যাতে Design অনুসৰি সঠিকভাৱে নিৰ্মাণ হয়।',
     description:
@@ -107,7 +107,7 @@ module.exports = [
     title: 'Estimation, BOQ & Valuation',
     title_as: 'Estimate, BOQ আৰু Valuation',
     icon: 'calculator',
-    image: '/images/projects/residence-fauzzaipatty-nagaon.webp',
+    image: '/images/services/estimation-boq-and-valuation.webp',
     short: 'Detailed cost estimates and bills of quantities so you know your budget before you start — also for bank loans and valuation.',
     short_as: 'কাম আৰম্ভ কৰাৰ আগতেই খৰচ জানক — বিতং Estimate আৰু BOQ, Bank Loan আৰু Valuation ৰ বাবেও।',
     description:
@@ -126,7 +126,7 @@ module.exports = [
     title: 'Land Survey (Total Station)',
     title_as: 'মাটি জোখ (Total Station Survey)',
     icon: 'scan-line',
-    image: '/images/projects/residence-digaru-kamrup.webp',
+    image: '/images/services/land-survey-total-station.webp',
     short: 'Accurate digital land surveys with total station equipment for plot boundaries, contours and site planning.',
     short_as: 'Total Station Equipment ৰে মাটিৰ সীমা, Contour আৰু Site Planning ৰ বাবে সঠিক Digital Survey।',
     description:
@@ -142,7 +142,7 @@ module.exports = [
     title: 'Soil Testing & Site Investigation',
     title_as: 'মাটি পৰীক্ষা আৰু Site Investigation',
     icon: 'layers-3',
-    image: '/images/projects/residence-dodora-kamrup.webp',
+    image: '/images/services/soil-testing-and-site-investigation.webp',
     short: 'Soil testing to find the safe bearing capacity of your land and choose the right, economical foundation.',
     short_as: 'আপোনাৰ মাটিৰ ভাৰ বহন ক্ষমতা জানি সঠিক আৰু কম খৰচী Foundation বাছিবলৈ মাটি পৰীক্ষা।',
     description:
@@ -158,7 +158,7 @@ module.exports = [
     title: 'Building Materials Supply',
     title_as: 'Building Material Supply',
     icon: 'brick-wall',
-    image: '/images/projects/residence-haibargaon-nagaon.webp',
+    image: '/images/services/building-materials-supply.webp',
     short: 'Lab-tested cement, TMT steel, concrete bricks and M-35+ paver blocks from trusted brands, delivered to your site.',
     short_as: 'বিশ্বস্ত Brand ৰ Lab-tested Cement, TMT Steel, Concrete ইটা আৰু M-35+ Paver Block — আপোনাৰ Site লৈকে।',
     description:
@@ -177,7 +177,7 @@ module.exports = [
     title: 'Art, Murals & Craft',
     title_as: 'Art, Mural আৰু Craft',
     icon: 'paintbrush',
-    image: '/images/art/hornbill-mural.webp',
+    image: '/images/services/art-murals-and-craft.webp',
     short: 'Hand-painted wall murals, 3D art and Assamese-themed artwork for homes, cafés, offices, schools and public spaces.',
     short_as: 'ঘৰ, Café, Office, স্কুল আৰু ৰাজহুৱা ঠাইৰ বাবে হাতেৰে অঁকা Mural, 3D Art আৰু অসমীয়া শিল্পকৰ্ম।',
     description:
@@ -193,7 +193,7 @@ module.exports = [
     title: 'Building Permission Drawings',
     title_as: 'Building Permission Drawing',
     icon: 'file-check-2',
-    image: '/images/projects/apartment-nagaon.webp',
+    image: '/images/services/building-permission-drawings.webp',
     short: 'Complete drawing sets prepared to local bye-laws, with guidance through the building permission process.',
     short_as: 'স্থানীয় Bye-law মানি সম্পূৰ্ণ Drawing আৰু Building Permission প্ৰক্ৰিয়াত সহায়।',
     description:
