@@ -98,7 +98,8 @@
       if (src) src.value = 'service-popup';
     }
     openDialog(leadModal);
-    setTimeout(function () { var n = $('input[name="name"]', leadModal); if (n) n.focus(); }, 60);
+    // Don't focus the first field on phones: it pops the keyboard over the form.
+    if (!window.matchMedia('(pointer: coarse)').matches) setTimeout(function () { var n = $('input[name="name"]', leadModal); if (n) n.focus(); }, 60);
     return true;
   }
   document.addEventListener('click', function (e) {
