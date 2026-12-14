@@ -1,19 +1,28 @@
 {
-  "name": "ebah",
-  "version": "1.5.2",
-  "description": "",
-  "main": "app.js",
+  "name": "ebah-site",
+  "version": "2.0.0",
+  "description": "Website and admin panel for Engineers Build & Architect Hut (EBAH), Nagaon, Assam",
+  "main": "server.js",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "nodemon": "nodemon app.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node scripts/seed.js",
+    "seed:force": "node scripts/seed.js --force",
+    "reset-admin": "node scripts/reset-admin.js",
+    "test": "node --test test/*.test.js",
+    "migrate:service-images": "node scripts/update-service-images.js"
   },
-  "author": "",
+  "engines": {
+    "node": ">=18"
+  },
   "license": "ISC",
   "dependencies": {
-    "ejs": "^3.1.9",
-    "express": "^4.18.2"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.9"
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.5",
+    "cookie-session": "^2.1.0",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
   }
 }

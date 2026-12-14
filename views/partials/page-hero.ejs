@@ -1,0 +1,10 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/"><%= t('nav.home') %></a>
+      <% (locals.crumbs || []).forEach((c) => { %><span>/</span><% if (c.href) { %><a href="<%= c.href %>"><%= c.label %></a><% } else { %><span aria-current="page"><%= c.label %></span><% } %><% }) %>
+    </nav>
+    <h1><%= title %></h1>
+    <% if (locals.lead) { %><p class="page-hero__lead"><%= lead %></p><% } %>
+  </div>
+</section>

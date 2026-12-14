@@ -1,0 +1,14 @@
+<article class="article-card">
+  <a class="article-card__media" href="/articles/<%= a.slug %>" tabindex="-1" aria-hidden="true">
+    <% if (a.image) { %><img src="<%= thumb(a.image) %>" alt="" loading="lazy" width="640" height="400"><% } %>
+  </a>
+  <div class="article-card__body">
+    <div class="article-card__meta">
+      <a class="tag" href="/articles?category=<%= encodeURIComponent(a.category) %>"><%= a.category %></a>
+      <span><%= formatDate(a.date, { day: 'numeric', month: 'short', year: 'numeric' }) %> · <%= a.readTime || 3 %> <%= t('articles.minRead') %></span>
+    </div>
+    <h3><a href="/articles/<%= a.slug %>"><%= L(a, 'title') %></a></h3>
+    <p><%= text.truncate(L(a, 'excerpt'), 150) %></p>
+    <a class="link-arrow" href="/articles/<%= a.slug %>"><%= t('cta.readMore') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+  </div>
+</article>

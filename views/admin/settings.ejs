@@ -1,0 +1,13 @@
+<% if (errors.length) { %><div class="alert alert--error"><svg class="icon"><use href="#i-x"/></svg><span><%= errors.join(' ') %></span></div><% } %>
+<form method="post" action="/admin/settings" enctype="multipart/form-data" class="edit-form" data-unsaved>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <% sections.forEach((s) => { %>
+    <section class="panel">
+      <header class="panel__head"><h2><%= s.title %></h2></header>
+      <div class="form-grid-2">
+        <% s.fields.forEach((f) => { %><%- include('partials/field', { f, value: item[f.name] }) %><% }) %>
+      </div>
+    </section>
+  <% }) %>
+  <div class="form-bar"><div></div><div class="form-bar__actions"><button class="abtn abtn--primary" type="submit"><svg class="icon"><use href="#i-check"/></svg>Save settings</button></div></div>
+</form>

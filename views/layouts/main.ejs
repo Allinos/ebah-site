@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= locals.metaDescription || settings.seoDescription %>">
+  <% if (locals.noindex) { %><meta name="robots" content="noindex"><% } %>
+  <link rel="canonical" href="<%= siteUrl + path %>">
+  <meta property="og:type" content="<%= locals.ogType || 'website' %>">
+  <meta property="og:site_name" content="<%= settings.companyName %>">
+  <meta property="og:title" content="<%= pageTitle %>">
+  <meta property="og:description" content="<%= locals.metaDescription || settings.seoDescription %>">
+  <% if (locals.ogImage) { %><meta property="og:image" content="<%= /^https?:/.test(ogImage) ? ogImage : siteUrl + ogImage %>"><% } %>
+  <meta property="og:url" content="<%= siteUrl + path %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" type="image/png" sizes="64x64" href="/images/site/logo-64.png">
+  <link rel="apple-touch-icon" href="/images/site/logo-192.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonts/Jost-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Jost-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=<%= assetVersion %>">
+  <script type="application/ld+json"><%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'GeneralContractor',
+    name: settings.companyName,
+    alternateName: settings.shortName,
+    url: siteUrl,
+    logo: siteUrl + '/images/site/logo-512.png',
+    image: siteUrl + (settings.heroImage || '/images/site/logo-512.png'),
+    telephone: settings.phone,
+    email: settings.email,
+    address: { '@type': 'PostalAddress', streetAddress: settings.address, addressLocality: 'Nagaon', addressRegion: 'Assam', postalCode: '782001', addressCountry: 'IN' },
+    geo: { '@type': 'GeoCoordinates', latitude: 26.3448345, longitude: 92.6840742 },
+    areaServed: 'Assam, India',
+    sameAs: [settings.facebook, settings.instagram, settings.youtube].filter(Boolean)
+  }).replace(/</g, '\\u003c') %></script>
+</head>
+<body class="lang-<%= lang %><%= locals.isHome ? ' is-home' : '' %>">
+  <%- include('../partials/icons') %>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <%- include('../partials/header') %>
+  <main id="main"><%- body %></main>
+  <%- include('../partials/footer') %>
+  <%- include('../partials/lead-modal') %>
+  <%- include('../partials/service-modals') %>
+  <%- include('../partials/floating') %>
+  <dialog class="lightbox" id="lightbox" aria-label="Gallery">
+    <button class="lightbox__close" type="button" data-close aria-label="<%= t('common.close') %>"><svg class="icon"><use href="#i-x"/></svg></button>
+    <button class="lightbox__nav lightbox__prev" type="button" aria-label="<%= t('common.previous') %>"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+    <figure class="lightbox__figure"><img alt=""><figcaption></figcaption></figure>
+    <button class="lightbox__nav lightbox__next" type="button" aria-label="<%= t('common.next') %>"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+  </dialog>
+  <script>
+    window.EBAH = <%- JSON.stringify({
+      popupEnabled: !!settings.popupEnabled,
+      popupDelay: Math.max(1, Number(settings.popupDelay) || 6),
+      csrf: locals.csrfToken || "",
+      lang: lang,
+      i18n: { sending: t('form.sending'), submit: t('form.submit'), error: t('form.errorGeneric'), errName: t('form.errName'), errPhone: t('form.errPhone'), errEmail: t('form.errEmail') }
+    }).replace(/</g, '\\u003c') %>;
+  </script>
+  <script src="/js/site.js?v=<%= assetVersion %>" defer></script>
+</body>
+</html>

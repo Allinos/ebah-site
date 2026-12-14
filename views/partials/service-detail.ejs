@@ -1,0 +1,49 @@
+<%
+  // Shared by the service pop-up and the /services/:slug page. Expects `s` (service).
+  const features = L(s, 'features') || [];
+  const msg = `Hello ${settings.shortName}, I am interested in your "${s.title}" service. Please share details.`;
+%>
+<div class="svc-detail">
+  <div class="svc-detail__body">
+    <div class="prose"><%- text.markdown(L(s, 'description') || L(s, 'short')) %></div>
+
+    <% if (features.length) { %>
+      <h3 class="svc-detail__h"><%= t('services.included') %></h3>
+      <ul class="checklist checklist--grid">
+        <% features.forEach((f) => { %><li><svg class="icon"><use href="#i-check"/></svg><%= f %></li><% }) %>
+      </ul>
+    <% } %>
+
+    <% if ((s.process || []).length) { %>
+      <h3 class="svc-detail__h"><%= t('services.process') %></h3>
+      <ol class="steps-mini">
+        <% s.process.forEach((step, i) => { %><li><span><%= i + 1 %></span><%= step %></li><% }) %>
+      </ol>
+    <% } %>
+
+    <% if ((s.faqs || []).length) { %>
+      <h3 class="svc-detail__h"><%= t('services.faqs') %></h3>
+      <div class="faq faq--compact">
+        <% s.faqs.forEach((f) => { %>
+          <details><summary><%= f.q %><svg class="icon"><use href="#i-chevron-down"/></svg></summary><p><%= f.a %></p></details>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+  <aside class="svc-detail__aside">
+    <% if (locals.showArt && s.image) { %><figure class="svc-detail__art"><img src="<%= thumb(s.image) %>" alt="<%= s.title %> illustration" loading="lazy" width="640" height="400"></figure><% } %>
+    <dl class="svc-facts">
+      <% if (s.timeline) { %><div><dt><svg class="icon"><use href="#i-clock"/></svg><%= t('services.timeline') %></dt><dd><%= s.timeline %></dd></div><% } %>
+      <% if (s.startingFrom) { %><div><dt><svg class="icon"><use href="#i-calculator"/></svg><%= t('services.startingFrom') %></dt><dd><%= s.startingFrom %></dd></div><% } %>
+      <% if ((s.idealFor || []).length) { %>
+        <div><dt><svg class="icon"><use href="#i-target"/></svg><%= t('services.idealFor') %></dt>
+          <dd><ul class="chips"><% s.idealFor.forEach((x) => { %><li><%= x %></li><% }) %></ul></dd></div>
+      <% } %>
+    </dl>
+    <div class="svc-detail__cta">
+      <button class="btn btn-primary btn-block" type="button" data-lead="<%= s.title %>"><%= t('cta.quote') %><svg class="icon"><use href="#i-arrow-right"/></svg></button>
+      <a class="btn btn-whatsapp btn-block" href="<%= waLink(msg) %>" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg><%= t('cta.whatsapp') %></a>
+      <a class="btn btn-ghost btn-block" href="<%= telLink() %>"><svg class="icon"><use href="#i-phone"/></svg><%= t('cta.call') %></a>
+    </div>
+  </aside>
+</div>

@@ -1,0 +1,11 @@
+<article class="team-card">
+  <div class="team-card__photo">
+    <% if (m.photo) { %><img src="<%= m.photo %>" alt="<%= m.name %>" loading="lazy" width="600" height="600"><% } else { %><span class="avatar avatar--xl"><%= m.name.charAt(0) %></span><% } %>
+  </div>
+  <div class="team-card__body">
+    <h3><%= m.name %></h3>
+    <p class="team-card__role"><%= L(m, 'role') %></p>
+    <% if (m.qualification) { %><p class="meta"><%= m.qualification %></p><% } %>
+    <% if (m.bio) { %><p><%= m.bio %></p><% } %>
+  </div>
+</article>

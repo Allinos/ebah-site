@@ -1,0 +1,30 @@
+<a class="back" href="/admin/content/<%= colName %>"><svg class="icon"><use href="#i-chevron-left"/></svg><%= def.label %></a>
+<% if (errors.length) { %>
+  <div class="alert alert--error"><svg class="icon"><use href="#i-x"/></svg><span><%= errors.join(' ') %></span></div>
+<% } %>
+<form method="post" action="/admin/content/<%= colName %>/<%= isNew ? 'new' : item.id %>" enctype="multipart/form-data" class="edit-form" data-unsaved>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <section class="panel">
+    <div class="form-grid-2">
+      <% def.fields.forEach((f) => { %><%- include('partials/field', { f, value: item[f.name] }) %><% }) %>
+    </div>
+  </section>
+  <div class="form-bar">
+    <div>
+      <% if (!isNew && item.slug && ['articles', 'services'].includes(colName)) { %>
+        <a class="abtn abtn--ghost" href="/<%= colName %>/<%= item.slug %>" target="_blank"><svg class="icon"><use href="#i-external-link"/></svg>View on website</a>
+      <% } %>
+      <% if (!isNew && item.updatedAt) { %><span class="muted small">Last saved <%= new Date(item.updatedAt).toLocaleString('en-IN') %></span><% } %>
+    </div>
+    <div class="form-bar__actions">
+      <% if (isNew) { %><button class="abtn abtn--ghost" type="submit" name="_after" value="new">Save and add another</button><% } %>
+      <button class="abtn abtn--primary" type="submit"><svg class="icon"><use href="#i-check"/></svg><%= isNew ? 'Create' : 'Save changes' %></button>
+    </div>
+  </div>
+</form>
+<% if (!isNew) { %>
+  <form method="post" action="/admin/content/<%= colName %>/<%= item.id %>/delete" data-confirm="Delete this <%= def.singular.toLowerCase() %> permanently? This cannot be undone." class="danger-zone">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="abtn abtn--danger" type="submit"><svg class="icon"><use href="#i-trash-2"/></svg>Delete <%= def.singular.toLowerCase() %></button>
+  </form>
+<% } %>

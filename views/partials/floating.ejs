@@ -1,0 +1,11 @@
+<div class="floating-actions">
+  <a class="fab fab--wa" href="<%= waLink() %>" target="_blank" rel="noopener" aria-label="<%= t('cta.whatsappChat') %>">
+    <svg class="icon"><use href="#i-whatsapp"/></svg><span class="fab__label"><%= t('cta.whatsapp') %></span>
+  </a>
+  <a class="fab fab--call" href="<%= telLink() %>" aria-label="<%= t('cta.call') %>"><svg class="icon"><use href="#i-phone"/></svg></a>
+</div>
+<nav class="mobile-bar" aria-label="Quick contact">
+  <a href="<%= telLink() %>"><svg class="icon"><use href="#i-phone"/></svg><%= t('cta.call') %></a>
+  <a href="<%= waLink() %>" target="_blank" rel="noopener" class="mobile-bar__wa"><svg class="icon"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+  <a href="/contact" data-lead class="mobile-bar__quote"><svg class="icon"><use href="#i-send"/></svg><%= t('cta.quoteShort') %></a>
+</nav>

@@ -1,0 +1,69 @@
+<%
+  // Options: source, idp (id prefix), preselect (service title), compact, values, errors
+  const v = locals.values || {};
+  const e = locals.errors || {};
+  const idp = locals.idp || 'lf';
+  const pre = v.service || locals.preselect || '';
+  const preTitle = (allServices.find((s) => s.slug === pre || s.title === pre) || {}).title || pre;
+%>
+<form class="lead-form<%= locals.compact ? ' lead-form--compact' : '' %>" action="/leads" method="post" novalidate data-lead-form>
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="source" value="<%= locals.source || 'website' %>">
+  <input type="hidden" name="page" value="<%= path %>">
+  <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="form-grid">
+    <div class="field">
+      <label for="<%= idp %>-name"><%= t('form.name') %> <span class="req">*</span></label>
+      <input id="<%= idp %>-name" name="name" type="text" autocomplete="name" required maxlength="80" value="<%= v.name || '' %>">
+      <span class="field__error" data-error="name"><%= e.name || '' %></span>
+    </div>
+    <div class="field">
+      <label for="<%= idp %>-phone"><%= t('form.phone') %> <span class="req">*</span></label>
+      <input id="<%= idp %>-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="16" placeholder="98XXXXXXXX" value="<%= v.phone || '' %>">
+      <span class="field__error" data-error="phone"><%= e.phone || '' %></span>
+    </div>
+    <div class="field">
+      <label for="<%= idp %>-service"><%= t('form.service') %></label>
+      <select id="<%= idp %>-service" name="service">
+        <option value=""><%= t('form.selectService') %></option>
+        <% allServices.forEach((s) => { %>
+          <option value="<%= s.title %>" <%= preTitle === s.title ? 'selected' : '' %>><%= L(s, 'title') %></option>
+        <% }) %>
+        <option value="Other" <%= preTitle === 'Other' ? 'selected' : '' %>><%= t('form.other') %></option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="<%= idp %>-location"><%= t('form.location') %></label>
+      <input id="<%= idp %>-location" name="location" type="text" maxlength="120" placeholder="<%= t('form.locationPh') %>" value="<%= v.location || '' %>">
+    </div>
+    <% if (!locals.compact) { %>
+    <div class="field">
+      <label for="<%= idp %>-email"><%= t('form.email') %></label>
+      <input id="<%= idp %>-email" name="email" type="email" autocomplete="email" maxlength="120" value="<%= v.email || '' %>">
+      <span class="field__error" data-error="email"><%= e.email || '' %></span>
+    </div>
+    <div class="field">
+      <label for="<%= idp %>-budget"><%= t('form.budget') %></label>
+      <select id="<%= idp %>-budget" name="budget">
+        <option value=""><%= t('form.selectBudget') %></option>
+        <% budgets.forEach((b) => { %><option <%= v.budget === b ? 'selected' : '' %>><%= b %></option><% }) %>
+      </select>
+    </div>
+    <% } %>
+    <div class="field field--full">
+      <label for="<%= idp %>-message"><%= t('form.message') %></label>
+      <textarea id="<%= idp %>-message" name="message" rows="<%= locals.compact ? 2 : 4 %>" maxlength="2000" placeholder="<%= t('form.messagePh') %>"><%= v.message || '' %></textarea>
+    </div>
+  </div>
+  <div class="lead-form__footer">
+    <button class="btn btn-primary btn-lg btn-block" type="submit"><span><%= t('form.submit') %></span><svg class="icon"><use href="#i-send"/></svg></button>
+    <p class="lead-form__privacy"><svg class="icon"><use href="#i-lock"/></svg><%= t('form.privacy') %></p>
+  </div>
+  <p class="lead-form__status" role="alert" aria-live="polite"></p>
+</form>
+<div class="lead-success" hidden>
+  <div class="lead-success__icon"><svg class="icon"><use href="#i-check"/></svg></div>
+  <h3><%= t('form.successTitle') %></h3>
+  <p><%= t('form.successText') %></p>
+  <a class="btn btn-whatsapp btn-lg" href="<%= waLink() %>" target="_blank" rel="noopener" data-wa-continue><svg class="icon"><use href="#i-whatsapp"/></svg><%= t('cta.whatsappChat') %></a>
+</div>

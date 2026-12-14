@@ -1,0 +1,189 @@
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__content reveal">
+      <span class="badge"><svg class="icon"><use href="#i-award"/></svg><%= settings.certification %></span>
+      <p class="eyebrow"><%= t('home.eyebrow') %></p>
+      <h1 class="hero__title"><%= L(settings, 'heroTitle') %></h1>
+      <p class="hero__lead"><%= L(settings, 'heroSubtitle') %></p>
+      <div class="hero__actions">
+        <a class="btn btn-primary btn-lg" href="/contact" data-lead><%= t('cta.quote') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn-whatsapp btn-lg" href="<%= waLink() %>" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg><%= t('cta.whatsappChat') %></a>
+      </div>
+      <ul class="hero__trust">
+        <li><svg class="icon"><use href="#i-check"/></svg><%= t('home.trust1') %></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><%= t('home.trust2') %></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><%= t('home.trust3') %></li>
+      </ul>
+    </div>
+    <div class="hero__media reveal">
+      <div class="hero__frame">
+        <img src="<%= settings.heroImage %>" alt="<%= settings.companyName %> project" width="1400" height="1000" fetchpriority="high">
+      </div>
+      <div class="hero__card hero__card--a">
+        <strong><%= settings.statProjects %></strong>
+        <span><%= t('stats.projects') %></span>
+      </div>
+      <div class="hero__card hero__card--b">
+        <span class="hero__card-icon"><svg class="icon"><use href="#i-shield-check"/></svg></span>
+        <span><strong>Seismic Zone V</strong><small><%= t('home.trust2') %></small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/stats') %>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow"><%= t('home.servicesEyebrow') %></p>
+        <h2><%= t('home.servicesTitle') %></h2>
+      </div>
+      <p><%= t('home.servicesText') %></p>
+    </div>
+    <div class="grid grid--3">
+      <% services.forEach((s) => { %><%- include('../partials/service-card', { s }) %><% }) %>
+    </div>
+    <div class="section-foot">
+      <a class="btn btn-dark" href="/services"><%= t('cta.allServices') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container split">
+    <div class="split__media reveal">
+      <img src="<%= settings.aboutImage %>" alt="EBAH team at the Nagaon office" loading="lazy" width="1400" height="1000">
+      <div class="split__badge"><strong><%= settings.statYears %></strong><span><%= t('stats.years') %></span></div>
+    </div>
+    <div class="split__content">
+      <p class="eyebrow"><%= t('about.storyEyebrow') %></p>
+      <h2><%= t('about.storyTitle') %></h2>
+      <p class="lead"><%= t('about.lead') %></p>
+      <p><%= t('about.missionText') %></p>
+      <ul class="checklist">
+        <li><svg class="icon"><use href="#i-check"/></svg><%= t('home.why')[1].title %></li>
+        <li><svg class="icon"><use href="#i-check"/></svg><%= t('home.why')[0].title %> — Seismic Zone V</li>
+        <li><svg class="icon"><use href="#i-check"/></svg><%= settings.certification %></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-dark" href="/about"><%= t('nav.about') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+        <a class="btn btn-ghost" href="<%= telLink() %>"><svg class="icon"><use href="#i-phone"/></svg><%= settings.phone %></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow"><%= t('home.whyEyebrow') %></p>
+      <h2><%= t('home.whyTitle') %></h2>
+    </div>
+    <div class="grid grid--4">
+      <% t('home.why').forEach((w) => { %>
+        <div class="feature">
+          <span class="feature__icon"><svg class="icon"><use href="#i-<%= w.icon %>"/></svg></span>
+          <h3><%= w.title %></h3>
+          <p><%= w.text %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow"><%= t('home.processEyebrow') %></p>
+      <h2><%= t('home.processTitle') %></h2>
+    </div>
+    <ol class="process">
+      <% t('home.process').forEach((step, i) => { %>
+        <li class="process__step">
+          <span class="process__num"><%= String(i + 1).padStart(2, '0') %></span>
+          <h3><%= step.title %></h3>
+          <p><%= step.text %></p>
+        </li>
+      <% }) %>
+    </ol>
+    <div class="section-foot">
+      <a class="btn btn-primary btn-lg" href="/contact" data-lead><%= t('cta.quote') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow"><%= t('home.projectsEyebrow') %></p>
+        <h2><%= t('home.projectsTitle') %></h2>
+      </div>
+      <a class="btn btn-ghost" href="/projects"><%= t('cta.viewAll') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="grid grid--3">
+      <% projects.forEach((p) => { %><%- include('../partials/project-card', { p }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (testimonials.length) { %>
+<section class="section section--muted">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow"><%= t('home.testimonialsEyebrow') %></p>
+      <h2><%= t('home.testimonialsTitle') %></h2>
+    </div>
+    <div class="testimonials">
+      <% testimonials.forEach((tm) => { %><%- include('../partials/testimonial', { tm }) %><% }) %>
+    </div>
+    <% if (settings.mapLink) { %>
+    <div class="section-foot"><a class="link-arrow" href="<%= settings.mapLink %>" target="_blank" rel="noopener">Google Maps reviews<svg class="icon"><use href="#i-arrow-up-right"/></svg></a></div>
+    <% } %>
+  </div>
+</section>
+<% } %>
+
+<section class="brands">
+  <div class="container brands__inner">
+    <p class="brands__title"><%= t('home.materialsTitle') %></p>
+    <ul class="brands__list">
+      <li>Rungta Steel</li><li>Tata Tiscon</li><li>Dalmia Cement</li><li>Star Cement</li><li>M-35+ Paver Blocks</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow"><%= t('home.articlesEyebrow') %></p>
+        <h2><%= t('home.articlesTitle') %></h2>
+      </div>
+      <a class="btn btn-ghost" href="/articles"><%= t('cta.viewAll') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="grid grid--3">
+      <% articles.forEach((a) => { %><%- include('../partials/article-card', { a }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (faqs.length) { %>
+<section class="section section--muted">
+  <div class="container faq-split">
+    <div>
+      <p class="eyebrow"><%= t('home.faqEyebrow') %></p>
+      <h2><%= t('home.faqTitle') %></h2>
+      <div class="contact-card">
+        <h3><%= t('services.notSure') %></h3>
+        <p><%= t('services.notSureText') %></p>
+        <a class="btn btn-whatsapp btn-block" href="<%= waLink() %>" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg><%= t('cta.whatsappChat') %></a>
+        <a class="btn btn-dark btn-block" href="<%= telLink() %>"><svg class="icon"><use href="#i-phone"/></svg><%= settings.phone %></a>
+      </div>
+    </div>
+    <%- include('../partials/faq-list', { faqs }) %>
+  </div>
+</section>
+<% } %>

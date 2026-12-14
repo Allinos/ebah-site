@@ -1,0 +1,47 @@
+<% const fmt = (iso) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }); %>
+<div class="toolbar">
+  <form class="filters-form" method="get" action="/admin/leads">
+    <input type="search" name="q" value="<%= filters.q %>" placeholder="Search name, phone, place…">
+    <select name="status"><option value="">All statuses</option><% statuses.forEach((s) => { %><option value="<%= s.key %>" <%= filters.status === s.key ? 'selected' : '' %>><%= s.label %></option><% }) %></select>
+    <select name="service"><option value="">All services</option><% services.forEach((s) => { %><option <%= filters.service === s ? 'selected' : '' %>><%= s %></option><% }) %></select>
+    <button class="abtn abtn--dark" type="submit"><svg class="icon"><use href="#i-filter"/></svg>Filter</button>
+    <% if (filters.q || filters.status || filters.service) { %><a class="abtn abtn--ghost" href="/admin/leads">Clear</a><% } %>
+  </form>
+  <div class="toolbar__actions">
+    <a class="abtn abtn--ghost" href="/admin/leads/export.csv?<%= new URLSearchParams(filters).toString() %>"><svg class="icon"><use href="#i-download"/></svg>Export to Excel (CSV)</a>
+    <a class="abtn abtn--primary" href="/admin/leads/new"><svg class="icon"><use href="#i-plus"/></svg>Add lead</a>
+  </div>
+</div>
+<div class="status-tabs">
+  <a href="/admin/leads" class="<%= !filters.status ? 'is-active' : '' %>">All</a>
+  <% statuses.forEach((s) => { %><a href="/admin/leads?status=<%= s.key %>" class="<%= filters.status === s.key ? 'is-active' : '' %>"><%= s.label %></a><% }) %>
+</div>
+<section class="panel panel--flush">
+  <% if (leads.length) { %>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Location</th><th>Source</th><th>Status</th><th>Received</th><th></th></tr></thead>
+        <tbody>
+          <% leads.forEach((l) => { %>
+            <tr class="<%= l.status === 'new' ? 'is-new' : '' %>">
+              <td><a class="strong" href="/admin/leads/<%= l.id %>"><%= l.name %></a><% if (l.followUp) { %><small class="muted block">Follow up: <%= l.followUp %></small><% } %></td>
+              <td class="nowrap"><a href="tel:<%= l.phone %>"><%= l.phone %></a></td>
+              <td><%= l.service || '—' %></td>
+              <td><%= l.location || '—' %></td>
+              <td><span class="pill"><%= l.source %></span></td>
+              <td><%- include('partials/status', { key: l.status, statuses }) %></td>
+              <td class="muted nowrap"><%= fmt(l.createdAt) %></td>
+              <td class="nowrap"><a class="abtn abtn--ghost abtn--sm" href="/admin/leads/<%= l.id %>">Open</a></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No leads match. Enquiries from the website appear here automatically.</p>
+  <% } %>
+</section>
+<% if (pages > 1) { %>
+  <nav class="pager"><% for (let n = 1; n <= pages; n++) { %><a class="<%= n === page ? 'is-active' : '' %>" href="/admin/leads?<%= new URLSearchParams(Object.assign({}, filters, { page: n })).toString() %>"><%= n %></a><% } %></nav>
+<% } %>
+<p class="muted small"><%= total %> lead<%= total === 1 ? '' : 's' %></p>

@@ -1,0 +1,53 @@
+<%
+  // Renders one form field from its definition in src/config/collections.js. Expects f, value.
+  const id = 'f-' + f.name;
+  const v = value == null ? '' : value;
+  const isAs = /_as$/.test(f.name);
+%>
+<div class="f f--<%= f.type %><%= ['textarea', 'markdown', 'list', 'faqs', 'images', 'image'].includes(f.type) ? ' f--wide' : '' %><%= isAs ? ' f--as' : '' %>">
+  <% if (f.type === 'checkbox') { %>
+    <input type="hidden" name="<%= f.name %>" value="false">
+    <label class="switch"><input type="checkbox" name="<%= f.name %>" id="<%= id %>" <%= v === true || (v === '' && f.default) ? 'checked' : '' %>><span class="switch__track"></span><span><%= f.label %></span></label>
+  <% } else { %>
+    <label for="<%= id %>"><%= f.label %><% if (f.required) { %> <b class="req">*</b><% } %><% if (isAs) { %> <em class="pill">অসমীয়া</em><% } %></label>
+    <% if (f.type === 'textarea') { %>
+      <textarea id="<%= id %>" name="<%= f.name %>" rows="3" <%= f.required ? 'required' : '' %>><%= v %></textarea>
+    <% } else if (f.type === 'markdown') { %>
+      <textarea id="<%= id %>" name="<%= f.name %>" rows="14" class="mono" <%= f.required ? 'required' : '' %>><%= v %></textarea>
+      <details class="md-help"><summary>Formatting help</summary><code>## Heading</code> · <code>### Smaller heading</code> · <code>**bold**</code> · <code>*italic*</code> · <code>- bullet</code> · <code>1. numbered</code> · <code>&gt; highlighted quote</code> · <code>[link text](/contact)</code>. Leave an empty line between paragraphs.</details>
+    <% } else if (f.type === 'list') { %>
+      <textarea id="<%= id %>" name="<%= f.name %>" rows="5"><%= (Array.isArray(v) ? v : []).join('\n') %></textarea>
+    <% } else if (f.type === 'faqs') { %>
+      <textarea id="<%= id %>" name="<%= f.name %>" rows="5" placeholder="How long does it take? | Usually 2 weeks."><%= (Array.isArray(v) ? v : []).map((x) => x.q + ' | ' + x.a).join('\n') %></textarea>
+    <% } else if (f.type === 'select') { %>
+      <select id="<%= id %>" name="<%= f.name %>" <%= f.required ? 'required' : '' %>>
+        <option value="">— Choose —</option>
+        <% f.options.forEach((o) => { %><option <%= o === v ? 'selected' : '' %>><%= o %></option><% }) %>
+      </select>
+      <% if (f.name === 'icon') { %><span class="icon-preview" data-icon-preview><svg class="icon"><use href="#i-<%= v || 'hard-hat' %>"/></svg></span><% } %>
+    <% } else if (f.type === 'image') { %>
+      <div class="img-field" data-image-field>
+        <div class="img-field__preview"><% if (v) { %><img src="<%= v %>" alt=""><% } else { %><span>No picture</span><% } %></div>
+        <div class="img-field__inputs">
+          <input type="text" id="<%= id %>" name="<%= f.name %>" value="<%= v %>" placeholder="/uploads/picture.jpg" data-image-path>
+          <label class="abtn abtn--ghost abtn--sm file-btn"><svg class="icon"><use href="#i-download"/></svg>Upload new picture<input type="file" name="<%= f.name %>__file" accept="image/jpeg,image/png,image/webp,image/gif" data-image-file></label>
+          <a class="abtn abtn--ghost abtn--sm" href="/admin/media" target="_blank">Pick from library</a>
+        </div>
+      </div>
+    <% } else if (f.type === 'images') { %>
+      <% const imgs = Array.isArray(v) ? v : []; %>
+      <% if (imgs.length) { %><div class="thumbs"><% imgs.forEach((src) => { %><img src="<%= src %>" alt=""><% }) %></div><% } %>
+      <textarea id="<%= id %>" name="<%= f.name %>" rows="4" class="mono" placeholder="/uploads/photo-1.jpg"><%= imgs.join('\n') %></textarea>
+      <label class="abtn abtn--ghost abtn--sm file-btn"><svg class="icon"><use href="#i-download"/></svg>Add pictures<input type="file" name="<%= f.name %>__file" accept="image/jpeg,image/png,image/webp,image/gif" multiple data-files-count></label>
+    <% } else if (f.type === 'number') { %>
+      <input type="number" id="<%= id %>" name="<%= f.name %>" value="<%= v %>" step="1">
+    <% } else if (f.type === 'date') { %>
+      <input type="date" id="<%= id %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %>>
+    <% } else if (f.type === 'slug') { %>
+      <input type="text" id="<%= id %>" name="<%= f.name %>" value="<%= v %>" pattern="[a-z0-9-]*" data-slug placeholder="created-from-the-title">
+    <% } else { %>
+      <input type="text" id="<%= id %>" name="<%= f.name %>" value="<%= v %>" <%= f.required ? 'required' : '' %>>
+    <% } %>
+    <% if (f.help) { %><small class="help"><%= f.help %></small><% } %>
+  <% } %>
+</div>

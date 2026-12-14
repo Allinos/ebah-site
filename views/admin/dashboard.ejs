@@ -1,0 +1,88 @@
+<% const fmt = (iso) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); %>
+<section class="kpis">
+  <a class="kpi kpi--brand" href="/admin/leads?status=new"><span>New leads</span><strong><%= stats.fresh %></strong><small>Waiting for a call back</small></a>
+  <div class="kpi"><span>Last 7 days</span><strong><%= stats.week %></strong><small><%= stats.month %> in the last 30 days</small></div>
+  <a class="kpi" href="/admin/leads"><span>All leads</span><strong><%= stats.total %></strong><small>Since the website launched</small></a>
+  <a class="kpi" href="/admin/leads?status=won"><span>Won</span><strong><%= stats.won %></strong><small><%= stats.total ? Math.round(stats.won / stats.total * 100) : 0 %>% of all leads</small></a>
+</section>
+
+<div class="dash-grid">
+  <section class="panel">
+    <header class="panel__head"><h2>Leads in the last 14 days</h2></header>
+    <% const max = Math.max(1, ...days.map((d) => d.count)); %>
+    <div class="bars" role="img" aria-label="Leads per day for the last 14 days">
+      <% days.forEach((d) => { %>
+        <div class="bars__col" title="<%= d.label %>: <%= d.count %>">
+          <span class="bars__val"><%= d.count || '' %></span>
+          <span class="bars__bar" style="height: <%= Math.max(2, d.count / max * 100) %>%"></span>
+          <span class="bars__label"><%= d.label.split(' ')[0] %></span>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+  <section class="panel">
+    <header class="panel__head"><h2>Lead pipeline</h2></header>
+    <ul class="pipeline">
+      <% byStatus.forEach((s) => { %>
+        <li><a href="/admin/leads?status=<%= s.key %>"><%- include('partials/status', { key: s.key, statuses }) %><strong><%= s.count %></strong></a></li>
+      <% }) %>
+    </ul>
+  </section>
+</div>
+
+<div class="dash-grid dash-grid--wide">
+  <section class="panel">
+    <header class="panel__head"><h2>Latest leads</h2><a class="abtn abtn--ghost abtn--sm" href="/admin/leads">View all</a></header>
+    <% if (recent.length) { %>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Name</th><th>Phone</th><th>Service</th><th>Status</th><th>Received</th></tr></thead>
+          <tbody>
+            <% recent.forEach((l) => { %>
+              <tr class="<%= l.status === 'new' ? 'is-new' : '' %>">
+                <td><a class="strong" href="/admin/leads/<%= l.id %>"><%= l.name %></a></td>
+                <td><a href="tel:<%= l.phone %>"><%= l.phone %></a></td>
+                <td><%= l.service || '—' %></td>
+                <td><%- include('partials/status', { key: l.status, statuses }) %></td>
+                <td class="muted"><%= fmt(l.createdAt) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <p class="empty-state">No leads yet. Enquiries from the website pop-up, contact page and service pages will appear here.</p>
+    <% } %>
+  </section>
+  <section class="panel">
+    <header class="panel__head"><h2>Where leads come from</h2></header>
+    <% if (bySource.length) { %>
+      <ul class="meter-list">
+        <% const total = bySource.reduce((a, b) => a + b[1], 0); bySource.forEach(([k, n]) => { %>
+          <li><span><%= k %></span><span class="meter"><i style="width: <%= n / total * 100 %>%"></i></span><strong><%= n %></strong></li>
+        <% }) %>
+      </ul>
+    <% } else { %><p class="empty-state">No data yet.</p><% } %>
+    <header class="panel__head panel__head--sub"><h2>Most requested services</h2></header>
+    <% if (byService.length) { %>
+      <ul class="meter-list">
+        <% const t2 = byService.reduce((a, b) => a + b[1], 0); byService.forEach(([k, n]) => { %>
+          <li><span><%= k %></span><span class="meter"><i style="width: <%= n / t2 * 100 %>%"></i></span><strong><%= n %></strong></li>
+        <% }) %>
+      </ul>
+    <% } else { %><p class="empty-state">No data yet.</p><% } %>
+  </section>
+</div>
+
+<section class="panel">
+  <header class="panel__head"><h2>Website content</h2></header>
+  <div class="content-tiles">
+    <% Object.keys(collections).forEach((k) => { %>
+      <a class="content-tile" href="/admin/content/<%= k %>">
+        <svg class="icon"><use href="#i-<%= collections[k].icon %>"/></svg>
+        <strong><%= counts[k] %></strong><span><%= collections[k].label %></span>
+      </a>
+    <% }) %>
+    <a class="content-tile content-tile--add" href="/admin/content/articles/new"><svg class="icon"><use href="#i-plus"/></svg><strong>New</strong><span>Write an article</span></a>
+  </div>
+</section>

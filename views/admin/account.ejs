@@ -1,0 +1,12 @@
+<section class="panel narrow-panel">
+  <form method="post" action="/admin/account" class="stack">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="f"><span>Username</span><input name="username" value="<%= user.username %>" autocomplete="username"></label>
+    <label class="f"><span>New password</span><input name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Leave empty to keep the current one"></label>
+    <label class="f"><span>Repeat new password</span><input name="confirm" type="password" autocomplete="new-password"></label>
+    <hr>
+    <label class="f"><span>Current password <b class="req">*</b></span><input name="current" type="password" required autocomplete="current-password"><small class="help">Needed to confirm any change.</small></label>
+    <button class="abtn abtn--primary" type="submit">Update account</button>
+  </form>
+  <p class="muted small">Forgot the password? On the server run <code>npm run reset-admin</code> to reset it to the default.</p>
+</section>

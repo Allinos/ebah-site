@@ -1,0 +1,5 @@
+<div class="faq">
+  <% faqs.forEach((f, i) => { %>
+    <details <%= i === 0 ? 'open' : '' %>><summary><%= L(f, 'question') %><svg class="icon"><use href="#i-chevron-down"/></svg></summary><p><%= L(f, 'answer') %></p></details>
+  <% }) %>
+</div>

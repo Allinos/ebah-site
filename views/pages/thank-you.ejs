@@ -1,0 +1,11 @@
+<section class="section status-page">
+  <div class="container narrow center">
+    <div class="lead-success__icon"><svg class="icon"><use href="#i-check"/></svg></div>
+    <h1><%= t('thanks.title') %></h1>
+    <p class="lead"><%= t('thanks.text') %></p>
+    <div class="btn-row center">
+      <a class="btn btn-whatsapp btn-lg" href="<%= waLink() %>" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg><%= t('cta.whatsappChat') %></a>
+      <a class="btn btn-ghost btn-lg" href="/"><%= t('thanks.home') %></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+<%
+  const imgs = [p.image, ...(p.images || [])].filter(Boolean);
+  const gallery = imgs.map((src) => ({ src, caption: L(p, 'title') + (p.location ? ' — ' + p.location : '') }));
+%>
+<article class="project-card" data-category="<%= p.category %>">
+  <button class="project-card__media" type="button" data-gallery="<%= JSON.stringify(gallery) %>" aria-label="<%= L(p, 'title') %>">
+    <img src="<%= thumb(p.image) %>" alt="<%= L(p, 'title') %><%= p.location ? ', ' + p.location : '' %>" loading="lazy" width="640" height="420">
+    <span class="project-card__cat"><%= p.category %></span>
+    <% if (imgs.length > 1) { %><span class="project-card__count"><svg class="icon"><use href="#i-image"/></svg><%= imgs.length %> <%= t('projects.photos') %></span><% } %>
+    <span class="project-card__zoom"><svg class="icon"><use href="#i-search"/></svg></span>
+  </button>
+  <div class="project-card__body">
+    <h3><%= L(p, 'title') %></h3>
+    <% if (p.location) { %><p class="meta"><svg class="icon"><use href="#i-map-pin"/></svg><%= p.location %></p><% } %>
+  </div>
+</article>

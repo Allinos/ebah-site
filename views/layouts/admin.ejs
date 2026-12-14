@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title><%= pageTitle %></title>
+  <link rel="icon" type="image/png" href="/images/site/logo-64.png">
+  <link rel="stylesheet" href="/css/admin.css?v=<%= assetVersion %>">
+</head>
+<body class="admin">
+  <%- include('../partials/icons') %>
+  <aside class="sidebar" id="sidebar">
+    <a class="sidebar__brand" href="/admin">
+      <img src="/images/site/logo-256.webp" alt="" width="40" height="40">
+      <span><strong>EBAH</strong><small>Admin panel</small></span>
+    </a>
+    <% const nav = (href, icon, label, badge) => { const active = href === '/admin' ? adminPath === '/' : ('/admin' + adminPath).startsWith(href); %>
+      <a class="sidebar__link<%= active ? ' is-active' : '' %>" href="<%= href %>"><svg class="icon"><use href="#i-<%= icon %>"/></svg><span><%= label %></span><% if (badge) { %><em class="pill pill--brand"><%= badge %></em><% } %></a>
+    <% } %>
+    <nav class="sidebar__nav">
+      <p class="sidebar__label">Overview</p>
+      <% nav('/admin', 'layout-dashboard', 'Dashboard') %>
+      <% nav('/admin/leads', 'inbox', 'Leads', newLeads) %>
+      <p class="sidebar__label">Website content</p>
+      <% Object.keys(collections).forEach((k) => { nav('/admin/content/' + k, collections[k].icon, collections[k].label) }) %>
+      <% nav('/admin/media', 'image', 'Pictures') %>
+      <p class="sidebar__label">Setup</p>
+      <% nav('/admin/settings', 'settings', 'Site settings') %>
+      <% nav('/admin/account', 'lock', 'My account') %>
+    </nav>
+    <div class="sidebar__foot">
+      <a class="sidebar__link" href="/" target="_blank"><svg class="icon"><use href="#i-external-link"/></svg><span>View website</span></a>
+      <form action="/admin/logout" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button class="sidebar__link" type="submit"><svg class="icon"><use href="#i-log-out"/></svg><span>Log out</span></button>
+      </form>
+    </div>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-top">
+      <button class="admin-top__menu" type="button" data-sidebar-toggle aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+      <h1><%= title %></h1>
+      <div class="admin-top__user"><span class="avatar-sm"><%= user.username.charAt(0).toUpperCase() %></span><%= user.username %></div>
+    </header>
+    <% if (user.isDefault) { %>
+      <div class="alert alert--warn"><svg class="icon"><use href="#i-lock"/></svg><span>You are using the default password. <a href="/admin/account">Change it now</a> to keep your admin panel safe.</span></div>
+    <% } %>
+    <% if (locals.flash) { %>
+      <div class="alert alert--<%= flash.type %>" role="status"><svg class="icon"><use href="#i-<%= flash.type === 'error' ? 'x' : 'check' %>"/></svg><span><%= flash.message %></span></div>
+    <% } %>
+    <main class="admin-content"><%- body %></main>
+  </div>
+  <script src="/js/admin.js?v=<%= assetVersion %>" defer></script>
+</body>
+</html>

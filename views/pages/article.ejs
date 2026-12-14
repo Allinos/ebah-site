@@ -1,0 +1,65 @@
+<%
+  const body = L(article, 'body');
+  const englishFallback = lang !== 'en' && !article['body_' + lang];
+  const url = siteUrl + '/articles/' + article.slug;
+  const title = L(article, 'title');
+%>
+<article class="article">
+  <header class="article__header">
+    <div class="container narrow">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/"><%= t('nav.home') %></a><span>/</span><a href="/articles"><%= t('nav.articles') %></a><span>/</span><a href="/articles?category=<%= encodeURIComponent(article.category) %>"><%= article.category %></a>
+      </nav>
+      <h1><%= title %></h1>
+      <p class="article__lead"><%= L(article, 'excerpt') %></p>
+      <div class="article__meta">
+        <span><svg class="icon"><use href="#i-user"/></svg><%= article.author || settings.shortName %></span>
+        <span><svg class="icon"><use href="#i-calendar"/></svg><time datetime="<%= article.date %>"><%= formatDate(article.date) %></time></span>
+        <span><svg class="icon"><use href="#i-clock"/></svg><%= article.readTime || 3 %> <%= t('articles.minRead') %></span>
+      </div>
+    </div>
+  </header>
+  <% if (article.image) { %>
+  <div class="container article__cover"><img src="<%= article.image %>" alt="" width="1400" height="900"></div>
+  <% } %>
+  <div class="container article__layout">
+    <div class="article__content">
+      <% if (englishFallback) { %><p class="notice"><%= t('articles.englishOnly') %></p><% } %>
+      <div class="prose prose--article"><%- text.markdown(body) %></div>
+      <% if ((article.tags || []).length) { %>
+        <ul class="chips chips--tags"><% article.tags.forEach((tg) => { %><li>#<%= tg %></li><% }) %></ul>
+      <% } %>
+      <div class="share">
+        <span><%= t('articles.share') %>:</span>
+        <a class="icon-btn icon-btn--wa" href="https://wa.me/?text=<%= encodeURIComponent(title + ' ' + url) %>" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+        <a class="icon-btn" href="https://www.facebook.com/sharer/sharer.php?u=<%= encodeURIComponent(url) %>" target="_blank" rel="noopener" aria-label="Share on Facebook"><svg class="icon"><use href="#i-facebook"/></svg></a>
+        <button class="icon-btn" type="button" data-copy="<%= url %>" aria-label="Copy link"><svg class="icon"><use href="#i-external-link"/></svg></button>
+      </div>
+    </div>
+    <aside class="article__aside">
+      <div class="sticky">
+        <div class="cta-card">
+          <h3><%= t('articles.ctaTitle') %></h3>
+          <p><%= t('articles.ctaText') %></p>
+          <button class="btn btn-primary btn-block" type="button" data-lead><%= t('cta.quote') %></button>
+          <a class="btn btn-whatsapp btn-block" href="<%= waLink(`Hello ${settings.shortName}, I read your article "${article.title}" and would like some advice.`) %>" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg><%= t('cta.whatsapp') %></a>
+          <a class="btn btn-ghost btn-block" href="<%= telLink() %>"><svg class="icon"><use href="#i-phone"/></svg><%= settings.phone %></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</article>
+<% if (related.length) { %>
+<section class="section section--muted">
+  <div class="container">
+    <div class="section-head"><h2><%= t('articles.related') %></h2></div>
+    <div class="grid grid--3"><% related.forEach((a) => { %><%- include('../partials/article-card', { a }) %><% }) %></div>
+  </div>
+</section>
+<% } %>
+<script type="application/ld+json"><%- JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Article', headline: article.title, description: article.excerpt,
+  image: article.image ? [siteUrl + article.image] : undefined, datePublished: article.date, dateModified: (article.updatedAt || article.date),
+  author: { '@type': 'Organization', name: settings.companyName }, publisher: { '@type': 'Organization', name: settings.companyName, logo: { '@type': 'ImageObject', url: siteUrl + '/images/site/logo-512.png' } },
+  mainEntityOfPage: url
+}).replace(/</g, '\\u003c') %></script>
