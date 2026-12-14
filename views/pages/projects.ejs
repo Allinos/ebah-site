@@ -7,7 +7,7 @@
         <button type="button" class="chip" data-filter="<%= c %>" aria-pressed="false"><%= c %> <span><%= projects.filter((p) => p.category === c).length %></span></button>
       <% }) %>
     </div>
-    <div class="grid grid--3" data-filter-items>
+    <div class="grid grid--3 grid--projects" data-filter-items>
       <% projects.forEach((p) => { %><%- include('../partials/project-card', { p }) %><% }) %>
     </div>
   </div>
