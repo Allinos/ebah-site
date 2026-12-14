@@ -1,0 +1,51 @@
+<%- include('../partials/page-hero', { title: t('services.title'), lead: t('services.lead'), crumbs: [{ label: t('nav.services') }] }) %>
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      <% allServices.forEach((s) => { %><%- include('../partials/service-card', { s }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow"><%= t('home.processEyebrow') %></p>
+      <h2><%= t('home.processTitle') %></h2>
+    </div>
+    <ol class="process">
+      <% t('home.process').forEach((step, i) => { %>
+        <li class="process__step"><span class="process__num"><%= String(i + 1).padStart(2, '0') %></span><h3><%= step.title %></h3><p><%= step.text %></p></li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container form-split">
+    <div>
+      <p class="eyebrow"><%= t('popup.badge') %></p>
+      <h2><%= t('services.notSure') %></h2>
+      <p class="lead"><%= t('services.notSureText') %></p>
+      <ul class="checklist">
+        <% t('popup.points').forEach((pt) => { %><li><svg class="icon"><use href="#i-check"/></svg><%= pt %></li><% }) %>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-whatsapp" href="<%= waLink() %>" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg><%= t('cta.whatsappChat') %></a>
+        <a class="btn btn-dark" href="<%= telLink() %>"><svg class="icon"><use href="#i-phone"/></svg><%= settings.phone %></a>
+      </div>
+    </div>
+    <div class="card card--form">
+      <%- include('../partials/lead-form', { source: 'services-page', idp: 'svcpage' }) %>
+    </div>
+  </div>
+</section>
+
+<% if (faqs.length) { %>
+<section class="section">
+  <div class="container narrow">
+    <div class="section-head center"><p class="eyebrow"><%= t('home.faqEyebrow') %></p><h2><%= t('home.faqTitle') %></h2></div>
+    <%- include('../partials/faq-list', { faqs }) %>
+  </div>
+</section>
+<% } %>

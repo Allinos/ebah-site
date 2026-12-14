@@ -1,0 +1,42 @@
+<%- include('../partials/page-hero', { title: t('contact.title'), lead: t('contact.lead'), crumbs: [{ label: t('nav.contact') }] }) %>
+<section class="section">
+  <div class="container">
+    <div class="contact-cards">
+      <a class="contact-tile" href="<%= telLink() %>">
+        <span class="feature__icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+        <span><small><%= t('contact.phone') %></small><strong><%= settings.phone %></strong></span>
+      </a>
+      <a class="contact-tile contact-tile--wa" href="<%= waLink() %>" target="_blank" rel="noopener">
+        <span class="feature__icon"><svg class="icon"><use href="#i-whatsapp"/></svg></span>
+        <span><small>WhatsApp</small><strong><%= t('cta.whatsappChat') %></strong></span>
+      </a>
+      <a class="contact-tile" href="mailto:<%= settings.email %>">
+        <span class="feature__icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+        <span><small><%= t('contact.email') %></small><strong><%= settings.email %></strong></span>
+      </a>
+      <div class="contact-tile">
+        <span class="feature__icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+        <span><small><%= t('contact.hours') %></small><strong><%= L(settings, 'hours') %></strong></span>
+      </div>
+    </div>
+    <div class="contact-layout">
+      <div class="card card--form">
+        <h2><%= t('contact.formTitle') %></h2>
+        <%- include('../partials/lead-form', { source: 'contact-page', idp: 'contact', preselect: locals.preselect, values: locals.values, errors: locals.errors }) %>
+      </div>
+      <div class="contact-map">
+        <div class="contact-map__address">
+          <span class="feature__icon"><svg class="icon"><use href="#i-map-pin"/></svg></span>
+          <div>
+            <small><%= t('contact.address') %></small>
+            <p><%= L(settings, 'address') %></p>
+            <% if (settings.mapLink) { %><a class="link-arrow" href="<%= settings.mapLink %>" target="_blank" rel="noopener"><%= t('contact.directions') %><svg class="icon"><use href="#i-arrow-up-right"/></svg></a><% } %>
+          </div>
+        </div>
+        <% if (settings.mapEmbedUrl) { %>
+          <iframe src="<%= settings.mapEmbedUrl %>" title="Map: <%= settings.companyName %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+<div class="toolbar">
+  <form class="filters-form" method="get">
+    <input type="search" name="q" value="<%= q %>" placeholder="Search <%= def.label.toLowerCase() %>…">
+    <button class="abtn abtn--dark" type="submit"><svg class="icon"><use href="#i-search"/></svg>Search</button>
+    <% if (q) { %><a class="abtn abtn--ghost" href="/admin/content/<%= colName %>">Clear</a><% } %>
+  </form>
+  <div class="toolbar__actions">
+    <a class="abtn abtn--primary" href="/admin/content/<%= colName %>/new"><svg class="icon"><use href="#i-plus"/></svg>Add <%= def.singular.toLowerCase() %></a>
+  </div>
+</div>
+<section class="panel panel--flush">
+  <% if (rows.length) { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><% def.columns.forEach((c) => { %><th><%= c.label %></th><% }) %><th></th></tr></thead>
+      <tbody>
+        <% rows.forEach((r) => { %>
+          <tr class="<%= r.published === false ? 'is-muted' : '' %>">
+            <% def.columns.forEach((c, i) => { const v = r[c.key]; %>
+              <td>
+                <% if (c.type === 'image') { %><% if (v) { %><img class="row-thumb" src="<%= thumb(v) %>" alt=""><% } %>
+                <% } else if (c.type === 'checkbox') { %>
+                  <% if (c.key === 'published') { %>
+                    <form method="post" action="/admin/content/<%= colName %>/<%= r.id %>/toggle" class="inline">
+                      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                      <button class="toggle <%= v !== false ? 'is-on' : '' %>" type="submit" title="Click to <%= v !== false ? 'hide' : 'publish' %>"><span></span><%= v !== false ? 'Live' : 'Hidden' %></button>
+                    </form>
+                  <% } else { %><%= v ? 'Yes' : '—' %><% } %>
+                <% } else if (i === (def.columns[0].type === 'image' ? 1 : 0)) { %>
+                  <a class="strong" href="/admin/content/<%= colName %>/<%= r.id %>"><%= v %></a>
+                <% } else { %><%= v == null || v === '' ? '—' : v %><% } %>
+              </td>
+            <% }) %>
+            <td class="nowrap actions">
+              <a class="abtn abtn--ghost abtn--sm" href="/admin/content/<%= colName %>/<%= r.id %>"><svg class="icon"><use href="#i-pencil"/></svg>Edit</a>
+              <% if (r.slug && ['articles', 'services'].includes(colName)) { %><a class="abtn abtn--ghost abtn--sm" href="/<%= colName %>/<%= r.slug %>" target="_blank" title="View on website"><svg class="icon"><use href="#i-external-link"/></svg></a><% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+    <p class="empty-state">Nothing here yet. <a href="/admin/content/<%= colName %>/new">Add the first <%= def.singular.toLowerCase() %></a>.</p>
+  <% } %>
+</section>
+<p class="muted small"><%= rows.length %> <%= def.label.toLowerCase() %></p>

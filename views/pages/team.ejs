@@ -1,0 +1,14 @@
+<%- include('../partials/page-hero', { title: t('team.title'), lead: t('team.lead'), crumbs: [{ label: t('nav.team') }] }) %>
+<section class="section">
+  <div class="container">
+    <p class="motto"><%= t('team.motto') %></p>
+    <% groups.forEach((g) => { %>
+      <div class="team-group">
+        <h2 class="team-group__title"><%= g.name %></h2>
+        <div class="grid grid--4 grid--team">
+          <% g.members.forEach((m) => { %><%- include('../partials/team-card', { m }) %><% }) %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>

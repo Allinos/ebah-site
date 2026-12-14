@@ -1,0 +1,14 @@
+<article class="svc-card">
+  <% if (s.image) { %>
+  <div class="svc-card__media"><img src="<%= thumb(s.image) %>" alt="" loading="lazy" width="640" height="420"></div>
+  <% } %>
+  <div class="svc-card__body">
+    <span class="svc-icon"><svg class="icon"><use href="#i-<%= s.icon || 'hard-hat' %>"/></svg></span>
+    <h3 class="svc-card__title"><a href="/services/<%= s.slug %>" data-service="<%= s.slug %>"><%= L(s, 'title') %></a></h3>
+    <p><%= L(s, 'short') %></p>
+    <div class="svc-card__actions">
+      <a class="link-arrow" href="/services/<%= s.slug %>" data-service="<%= s.slug %>"><%= t('cta.learnMore') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      <a class="icon-btn icon-btn--wa icon-btn--sm" href="<%= waLink(`Hello ${settings.shortName}, I am interested in your "${s.title}" service.`) %>" target="_blank" rel="noopener" aria-label="WhatsApp: <%= s.title %>"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+    </div>
+  </div>
+</article>

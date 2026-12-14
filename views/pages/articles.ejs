@@ -1,0 +1,35 @@
+<%- include('../partials/page-hero', { title: t('articles.title'), lead: t('articles.lead'), crumbs: [{ label: t('nav.articles') }] }) %>
+<section class="section">
+  <div class="container">
+    <form class="article-search" action="/articles" method="get" role="search">
+      <% if (category) { %><input type="hidden" name="category" value="<%= category %>"><% } %>
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input type="search" name="q" value="<%= q %>" placeholder="<%= t('articles.search') %>" aria-label="<%= t('articles.search') %>">
+      <button class="btn btn-dark" type="submit"><%= t('articles.search').replace('…', '') %></button>
+    </form>
+    <div class="filters">
+      <a class="chip <%= !category ? 'is-active' : '' %>" href="/articles<%= q ? '?q=' + encodeURIComponent(q) : '' %>"><%= t('articles.all') %></a>
+      <% categories.forEach((c) => { %>
+        <a class="chip <%= category === c ? 'is-active' : '' %>" href="/articles?category=<%= encodeURIComponent(c) %><%= q ? '&q=' + encodeURIComponent(q) : '' %>"><%= c %></a>
+      <% }) %>
+    </div>
+    <% if (articles.length) { %>
+      <div class="grid grid--3">
+        <% articles.forEach((a) => { %><%- include('../partials/article-card', { a }) %><% }) %>
+      </div>
+    <% } else { %>
+      <p class="empty"><%= t('articles.empty') %></p>
+    <% } %>
+    <% if (pages > 1) {
+      const link = (n) => '/articles?' + new URLSearchParams(Object.assign({}, category ? { category } : {}, q ? { q } : {}, { page: n })).toString();
+    %>
+      <nav class="pagination" aria-label="Pagination">
+        <% if (page > 1) { %><a href="<%= link(page - 1) %>" rel="prev"><svg class="icon"><use href="#i-chevron-left"/></svg><%= t('articles.prev') %></a><% } %>
+        <% for (let n = 1; n <= pages; n++) { %>
+          <a href="<%= link(n) %>" class="<%= n === page ? 'is-active' : '' %>" <%= n === page ? 'aria-current=page' : '' %>><%= n %></a>
+        <% } %>
+        <% if (page < pages) { %><a href="<%= link(page + 1) %>" rel="next"><%= t('articles.next') %><svg class="icon"><use href="#i-chevron-right"/></svg></a><% } %>
+      </nav>
+    <% } %>
+  </div>
+</section>

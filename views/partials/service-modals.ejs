@@ -1,0 +1,17 @@
+<% allServices.forEach((s) => { %>
+<dialog class="modal modal--service" id="svc-<%= s.slug %>" aria-labelledby="svc-<%= s.slug %>-title">
+  <div class="modal__panel">
+    <button class="modal__close" type="button" data-close aria-label="<%= t('common.close') %>"><svg class="icon"><use href="#i-x"/></svg></button>
+    <header class="svc-modal__head"<% if (s.image) { %> style="--bg: url('<%= s.image %>')"<% } %>>
+      <span class="svc-icon svc-icon--lg"><svg class="icon"><use href="#i-<%= s.icon || 'hard-hat' %>"/></svg></span>
+      <div>
+        <h2 id="svc-<%= s.slug %>-title"><%= L(s, 'title') %></h2>
+        <p><%= L(s, 'short') %></p>
+      </div>
+    </header>
+    <div class="svc-modal__body">
+      <%- include('service-detail', { s }) %>
+    </div>
+  </div>
+</dialog>
+<% }) %>

@@ -1,0 +1,14 @@
+<%- include('../partials/page-hero', { title: t('projects.title'), lead: t('projects.lead'), crumbs: [{ label: t('nav.projects') }] }) %>
+<section class="section">
+  <div class="container">
+    <div class="filters" role="toolbar" aria-label="Filter projects" data-filter-group>
+      <button type="button" class="chip is-active" data-filter="all" aria-pressed="true"><%= t('projects.all') %> <span><%= projects.length %></span></button>
+      <% categories.forEach((c) => { %>
+        <button type="button" class="chip" data-filter="<%= c %>" aria-pressed="false"><%= c %> <span><%= projects.filter((p) => p.category === c).length %></span></button>
+      <% }) %>
+    </div>
+    <div class="grid grid--3" data-filter-items>
+      <% projects.forEach((p) => { %><%- include('../partials/project-card', { p }) %><% }) %>
+    </div>
+  </div>
+</section>

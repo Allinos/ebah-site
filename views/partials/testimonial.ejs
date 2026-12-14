@@ -1,0 +1,8 @@
+<figure class="testimonial">
+  <div class="testimonial__stars" aria-label="<%= tm.rating || 5 %> / 5"><% for (let i = 0; i < (tm.rating || 5); i++) { %><svg class="icon"><use href="#i-star"/></svg><% } %></div>
+  <blockquote><p><%= L(tm, 'quote') %></p></blockquote>
+  <figcaption>
+    <span class="avatar" aria-hidden="true"><%= (tm.name || '?').trim().charAt(0) %></span>
+    <span><strong><%= tm.name %></strong><small><%= tm.designation %><%= tm.source ? ' · ' + tm.source : '' %></small></span>
+  </figcaption>
+</figure>

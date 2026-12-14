@@ -1,0 +1,16 @@
+<a class="back" href="/admin/leads"><svg class="icon"><use href="#i-chevron-left"/></svg>All leads</a>
+<section class="panel narrow-panel">
+  <p class="muted">Add an enquiry that came by phone, walk-in or social media, so all leads are tracked in one place.</p>
+  <form method="post" action="/admin/leads/new" class="form-grid-2">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="f"><span>Name <b class="req">*</b></span><input name="name" required></label>
+    <label class="f"><span>Phone <b class="req">*</b></span><input name="phone" type="tel" required></label>
+    <label class="f"><span>Email</span><input name="email" type="email"></label>
+    <label class="f"><span>Service</span><select name="service"><option value="">—</option><% services.forEach((s) => { %><option><%= s.title %></option><% }) %><option>Other</option></select></label>
+    <label class="f"><span>Location</span><input name="location"></label>
+    <label class="f"><span>Budget</span><select name="budget"><option value="">—</option><% budgets.forEach((b) => { %><option><%= b %></option><% }) %></select></label>
+    <label class="f"><span>Source</span><select name="source"><option value="phone">Phone call</option><option value="walk-in">Walk-in</option><option value="whatsapp">WhatsApp</option><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="referral">Referral</option><option value="manual">Other</option></select></label>
+    <label class="f f--wide"><span>Message / requirements</span><textarea name="message" rows="4"></textarea></label>
+    <div class="form-actions f--wide"><button class="abtn abtn--primary" type="submit">Add lead</button></div>
+  </form>
+</section>

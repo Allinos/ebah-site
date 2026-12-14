@@ -1,0 +1,54 @@
+<% const fmt = (iso) => new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }); %>
+<a class="back" href="/admin/leads"><svg class="icon"><use href="#i-chevron-left"/></svg>All leads</a>
+<div class="lead-grid">
+  <section class="panel">
+    <header class="panel__head">
+      <h2><%= lead.name %></h2>
+      <%- include('partials/status', { key: lead.status, statuses }) %>
+    </header>
+    <div class="quick-actions">
+      <a class="abtn abtn--dark" href="tel:<%= lead.phone %>"><svg class="icon"><use href="#i-phone"/></svg>Call <%= lead.phone %></a>
+      <a class="abtn abtn--wa" href="<%= replyLink %>" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg>Reply on WhatsApp</a>
+      <% if (lead.email) { %><a class="abtn abtn--ghost" href="mailto:<%= lead.email %>"><svg class="icon"><use href="#i-mail"/></svg>Email</a><% } %>
+    </div>
+    <dl class="details">
+      <div><dt>Phone</dt><dd><%= lead.phone %></dd></div>
+      <div><dt>Email</dt><dd><%= lead.email || '—' %></dd></div>
+      <div><dt>Service</dt><dd><%= lead.service || '—' %></dd></div>
+      <div><dt>Site location</dt><dd><%= lead.location || '—' %></dd></div>
+      <div><dt>Budget</dt><dd><%= lead.budget || '—' %></dd></div>
+      <div><dt>Received</dt><dd><%= fmt(lead.createdAt) %></dd></div>
+      <div><dt>Came from</dt><dd><span class="pill"><%= lead.source %></span><% if (lead.page) { %> on <a href="<%= lead.page %>" target="_blank"><%= lead.page %></a><% } %></dd></div>
+      <div><dt>Language</dt><dd><%= lead.lang === 'as' ? 'Assamese' : 'English' %></dd></div>
+      <div class="details__full"><dt>Message</dt><dd class="pre"><%= lead.message || '—' %></dd></div>
+    </dl>
+  </section>
+  <aside class="stack">
+    <section class="panel">
+      <header class="panel__head"><h2>Update</h2></header>
+      <form method="post" action="/admin/leads/<%= lead.id %>" class="stack">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <label class="f"><span>Status</span>
+          <select name="status"><% statuses.forEach((s) => { %><option value="<%= s.key %>" <%= s.key === lead.status ? 'selected' : '' %>><%= s.label %></option><% }) %></select>
+        </label>
+        <label class="f"><span>Follow-up date</span><input type="date" name="followUp" value="<%= lead.followUp || '' %>"></label>
+        <label class="f"><span>Add a note</span><textarea name="note" rows="3" placeholder="e.g. Called, site visit fixed for Monday"></textarea></label>
+        <button class="abtn abtn--primary abtn--block" type="submit">Save</button>
+      </form>
+    </section>
+    <section class="panel">
+      <header class="panel__head"><h2>History</h2></header>
+      <% if ((lead.notes || []).length) { %>
+        <ol class="timeline">
+          <% lead.notes.slice().reverse().forEach((n) => { %>
+            <li class="<%= n.system ? 'is-system' : '' %>"><p><%= n.text %></p><small><%= n.by %> · <%= fmt(n.at) %></small></li>
+          <% }) %>
+        </ol>
+      <% } else { %><p class="empty-state">No notes yet.</p><% } %>
+    </section>
+    <form method="post" action="/admin/leads/<%= lead.id %>/delete" data-confirm="Delete this lead permanently?">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="abtn abtn--danger abtn--block" type="submit"><svg class="icon"><use href="#i-trash-2"/></svg>Delete lead</button>
+    </form>
+  </aside>
+</div>

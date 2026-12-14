@@ -1,0 +1,22 @@
+<dialog class="modal modal--lead" id="lead-modal" aria-labelledby="lead-modal-title">
+  <div class="modal__panel">
+    <button class="modal__close" type="button" data-close aria-label="<%= t('common.close') %>"><svg class="icon"><use href="#i-x"/></svg></button>
+    <div class="lead-modal">
+      <aside class="lead-modal__side">
+        <span class="badge badge--dark"><svg class="icon"><use href="#i-sparkles"/></svg><%= t('popup.badge') %></span>
+        <h2 id="lead-modal-title"><%= L(settings, 'popupTitle') %></h2>
+        <p><%= L(settings, 'popupText') %></p>
+        <ul class="checklist">
+          <% t('popup.points').forEach((pt) => { %><li><svg class="icon"><use href="#i-check"/></svg><%= pt %></li><% }) %>
+        </ul>
+        <div class="lead-modal__contact">
+          <a class="btn btn-whatsapp btn-block" href="<%= waLink() %>" target="_blank" rel="noopener"><svg class="icon"><use href="#i-whatsapp"/></svg><%= t('cta.whatsappChat') %></a>
+          <a class="btn btn-dark btn-block" href="<%= telLink() %>"><svg class="icon"><use href="#i-phone"/></svg><%= settings.phone %></a>
+        </div>
+      </aside>
+      <div class="lead-modal__form">
+        <%- include('lead-form', { source: 'popup', idp: 'pop', compact: true }) %>
+      </div>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,17 @@
+<main class="login">
+  <div class="login__card">
+    <div class="login__brand">
+      <img src="/images/site/logo-256.webp" alt="EBAH" width="72" height="72">
+      <h1>EBAH Admin</h1>
+      <p>Sign in to manage leads and website content.</p>
+    </div>
+    <% if (error) { %><div class="alert alert--error"><svg class="icon"><use href="#i-x"/></svg><span><%= error %></span></div><% } %>
+    <form method="post" action="/admin/login" class="stack">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label class="f"><span>Username</span><input name="username" autocomplete="username" required autofocus value="<%= locals.username || '' %>"></label>
+      <label class="f"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="abtn abtn--primary abtn--block" type="submit">Sign in<svg class="icon"><use href="#i-arrow-right"/></svg></button>
+    </form>
+    <a class="login__back" href="/"><svg class="icon"><use href="#i-chevron-left"/></svg>Back to website</a>
+  </div>
+</main>

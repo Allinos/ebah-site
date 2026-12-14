@@ -1,0 +1,90 @@
+<%- include('../partials/page-hero', { title: t('about.title'), lead: t('about.lead'), crumbs: [{ label: t('nav.about') }] }) %>
+
+<section class="section">
+  <div class="container split">
+    <div class="split__media">
+      <img src="<%= settings.aboutImage %>" alt="EBAH team at the Nagaon office" loading="lazy" width="1400" height="1000">
+      <div class="split__badge"><strong><%= settings.statYears %></strong><span><%= t('stats.years') %></span></div>
+    </div>
+    <div class="split__content">
+      <p class="eyebrow"><%= t('about.storyEyebrow') %></p>
+      <h2><%= t('about.storyTitle') %></h2>
+      <div class="prose">
+        <p><strong><%= settings.companyName %></strong> (<%= settings.shortName %>) — <%= t('about.lead') %></p>
+        <p><%= t('about.missionText') %></p>
+        <p><%= t('services.lead') %></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/contact" data-lead><%= t('cta.quote') %></a>
+        <a class="btn btn-ghost" href="/team"><%= t('nav.team') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container grid grid--2">
+    <div class="mv-card">
+      <span class="feature__icon"><svg class="icon"><use href="#i-target"/></svg></span>
+      <h2><%= t('about.mission') %></h2>
+      <p><%= t('about.missionText') %></p>
+    </div>
+    <div class="mv-card mv-card--dark">
+      <span class="feature__icon"><svg class="icon"><use href="#i-eye"/></svg></span>
+      <h2><%= t('about.vision') %></h2>
+      <p><%= t('about.visionText') %></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center"><h2><%= t('about.valuesTitle') %></h2></div>
+    <div class="grid grid--4">
+      <% t('about.values').forEach((v) => { %>
+        <div class="feature">
+          <span class="feature__icon"><svg class="icon"><use href="#i-<%= v.icon %>"/></svg></span>
+          <h3><%= v.title %></h3>
+          <p><%= v.text %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/stats') %>
+
+<% if (leaders.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2><%= t('about.teamTitle') %></h2>
+      <a class="btn btn-ghost" href="/team"><%= t('cta.viewAll') %><svg class="icon"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="grid grid--3">
+      <% leaders.forEach((m) => { %><%- include('../partials/team-card', { m }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section section--muted">
+  <div class="container">
+    <div class="gallery-strip">
+      <img src="/images/site/office-inauguration.webp" alt="EBAH office inauguration" loading="lazy">
+      <img src="/images/site/team-office.webp" alt="EBAH team" loading="lazy">
+      <img src="/images/site/office-inauguration-2.webp" alt="EBAH office" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<% if (testimonials.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head center"><h2><%= t('home.testimonialsTitle') %></h2></div>
+    <div class="testimonials">
+      <% testimonials.forEach((tm) => { %><%- include('../partials/testimonial', { tm }) %><% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
