@@ -342,6 +342,14 @@ files['building-permission'] = frame(f'''
 </g>
 ''', blob=(640, 420, 340))
 
+SLUGS = {
+    'architectural-design': 'architectural-design-and-planning', 'structural-design': 'structural-design-and-analysis',
+    'construction-supervision': 'construction-and-site-supervision', 'estimation-boq': 'estimation-boq-and-valuation',
+    'land-survey': 'land-survey-total-station', 'soil-testing': 'soil-testing-and-site-investigation',
+    'building-materials': 'building-materials-supply', 'art-murals': 'art-murals-and-craft',
+    'building-permission': 'building-permission-drawings',
+}
+# Render each SVG to 1280x800 WebP (+ 640x400 -sm) into public/images/services/<slug>.webp
 for k, v in files.items():
-    open(f'{OUT}/{k}.svg', 'w').write(v)
+    open(f'{OUT}/{SLUGS.get(k, k)}.svg', 'w').write(v)
 print(len(files), 'svgs')
